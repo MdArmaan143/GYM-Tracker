@@ -17,6 +17,9 @@ const nutritionRoutes = require('./routes/nutrition.routes');
 const progressRoutes = require('./routes/progress.routes');
 const socialRoutes = require('./routes/social.routes');
 const uploadRoutes = require('./routes/upload.routes');
+const userRoutes = require('./routes/user.routes');
+const activityRoutes = require('./routes/activity.routes');
+const onboardingRoutes = require('./routes/onboarding.routes');
 
 const app = express();
 
@@ -60,6 +63,9 @@ app.use('/api/nutrition', nutritionRoutes);
 app.use('/api/progress', progressRoutes);
 app.use('/api/social', socialRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/activity', activityRoutes);
+app.use('/api/onboarding', onboardingRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

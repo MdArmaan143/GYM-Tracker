@@ -33,6 +33,30 @@ const UserSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true, lowercase: true, index: true },
   password: { type: String, required: true, select: false },
+  isOnboarded: { type: Boolean, default: false },
+  profilePicture: { type: String, default: '' },
+  onboarding: {
+    basicInfo: {
+      fullName: String,
+      age: Number,
+      gender: { type: String, enum: ['Male','Female','Other'] },
+      height: Number, // cm
+      weight: Number, // kg
+      fitnessExperience: { type: String, enum: ['Beginner','Intermediate','Advanced'] }
+    },
+    goals: {
+      primaryGoal: { type: String, enum: ['Weight Loss','Muscle Gain','Endurance','General Fitness'] },
+      targetWeight: Number,
+      weeklyTarget: String,
+      specificGoals: String
+    },
+    preferences: {
+      workoutTime: { type: String, enum: ['Morning','Evening','Anytime'] },
+      availableDays: [String],
+      equipmentAvailable: [String],
+      healthConditions: String
+    }
+  },
   profile: ProfileSchema,
   goals: [GoalSchema],
   measurements: [MeasurementSchema],
@@ -51,6 +75,11 @@ const UserSchema = new mongoose.Schema({
       }
     ],
     default: []
+  },
+  goalsConfig: {
+    workoutsPerWeek: { type: Number, default: 7, min: 1, max: 14 },
+    caloriesPerWeek: { type: Number, default: 20000, min: 0 },
+    proteinPerWeek: { type: Number, default: 600, min: 0 }
   }
 }, { timestamps: true });
 

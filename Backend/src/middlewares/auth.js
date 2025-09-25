@@ -9,13 +9,18 @@ async function authRequired(req, res, next) {
     const decoded = verifyToken(token);
     const user = await User.findById(decoded.userId);
     if (!user) return res.status(401).json({ message: 'Unauthorized' });
-    req.user = { id: user.id };
+    req.user = { id: user.id, isOnboarded: user.isOnboarded };
     next();
   } catch (err) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 }
 
-module.exports = { authRequired };
+function onboardedRequired(req, res, next) {
+  if (!req.user?.isOnboarded) return res.status(403).json({ message: 'Onboarding required' });
+  next();
+}
+
+module.exports = { authRequired, onboardedRequired };
 
 
